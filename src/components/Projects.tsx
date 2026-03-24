@@ -3,16 +3,29 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
+import { event } from '@/lib/gtag';
 
-const projects = [
+type Project = {
+    id: number;
+    title: string;
+    category: string;
+    image: string;
+    description: string;
+    achievements: string[];
+    slug: string;
+};
+
+const projects: Project[] = [
     {
         id: 1,
         title: "Dhaka Mass Rapid Transit Line 06",
         category: "Infrastructure",
         image: "/dmrt.png",
         description: "Coordinated $163M USD mass transit project with 95% on-time delivery. Managed 15+ subcontractors and 8 major milestones.",
-        achievements: ["$163M Value", "Project Coordinator"]
+        achievements: ["$163M Value", "Project Coordinator"],
+        slug: "dmrt"
     },
     {
         id: 2,
@@ -20,7 +33,8 @@ const projects = [
         category: "Civil Works",
         image: "/pavement.png",
         description: "Conducted field testing for 50+ ICI projects with optimized workflows reducing testing time by 15%.",
-        achievements: ["50+ Projects", "Field Inspector"]
+        achievements: ["50+ Projects", "Field Inspector"],
+        slug: "pavement"
     },
     {
         id: 3,
@@ -28,7 +42,8 @@ const projects = [
         category: "Design",
         image: "/structural.png",
         description: "Created shop drawings and bar lists for Royal Bayview, Viva Leaside, and Stafford projects using AutoCAD and Rebar CAD.",
-        achievements: ["Multiple Sites", "Structural Engineer"]
+        achievements: ["Multiple Sites", "Structural Engineer"],
+        slug: "structural"
     }
 ];
 
@@ -93,9 +108,17 @@ export default function Projects() {
                                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                        <button className="bg-white text-[var(--primary)] px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
+                                        <Link
+                                            href={`/projects/${project.slug}`}
+                                            onClick={() => event({
+                                                action: 'view_project',
+                                                category: 'Projects',
+                                                label: project.title
+                                            })}
+                                            className="bg-white text-[var(--primary)] px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"
+                                        >
                                             View Details <ExternalLink className="w-4 h-4" />
-                                        </button>
+                                        </Link>
                                     </div>
                                     <div className="absolute top-4 left-4 bg-[var(--primary)] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                                         {project.category}

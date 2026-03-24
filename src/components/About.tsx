@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Linkedin, Mail, FileText, CheckCircle } from 'lucide-react';
+import { event } from '@/lib/gtag';
 
 export default function About() {
     return (
@@ -40,12 +41,14 @@ export default function About() {
                                 <a
                                     href="https://www.linkedin.com/in/nasiruddinmahmud"
                                     target="_blank"
+                                    onClick={() => event({ action: 'click_social_about', category: 'About', label: 'LinkedIn' })}
                                     className="w-12 h-12 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] transition-all"
                                 >
                                     <Linkedin className="w-5 h-5" />
                                 </a>
                                 <a
                                     href="mailto:nasiruddin320@gmail.com"
+                                    onClick={() => event({ action: 'click_email_about', category: 'About', label: 'Email' })}
                                     className="w-12 h-12 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] transition-all"
                                 >
                                     <Mail className="w-5 h-5" />

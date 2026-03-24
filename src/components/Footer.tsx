@@ -1,6 +1,7 @@
 'use client';
 
 import { Linkedin, Mail, Twitter, Github } from 'lucide-react';
+import { event } from '@/lib/gtag';
 
 export default function Footer() {
     return (
@@ -18,10 +19,18 @@ export default function Footer() {
                             Project Coordinator and Field Inspector specializing in infrastructure and structural engineering projects.
                         </p>
                         <div className="flex gap-4">
-                            <a href="https://linkedin.com/in/nasiruddinmahmud" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[var(--primary)] transition-colors">
+                            <a
+                                href="https://linkedin.com/in/nasiruddinmahmud"
+                                onClick={() => event({ action: 'click_social_footer', category: 'Footer', label: 'LinkedIn' })}
+                                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[var(--primary)] transition-colors"
+                            >
                                 <Linkedin className="w-5 h-5" />
                             </a>
-                            <a href="mailto:nasiruddin320@gmail.com" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[var(--primary)] transition-colors">
+                            <a
+                                href="mailto:nasiruddin320@gmail.com"
+                                onClick={() => event({ action: 'click_email_footer', category: 'Footer', label: 'Email' })}
+                                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[var(--primary)] transition-colors"
+                            >
                                 <Mail className="w-5 h-5" />
                             </a>
                         </div>

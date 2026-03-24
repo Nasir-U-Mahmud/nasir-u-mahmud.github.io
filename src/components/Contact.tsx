@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Mail, MapPin, Linkedin, Send } from 'lucide-react';
 import { useState } from 'react';
+import * as gtag from '@/lib/gtag';
 
 export default function Contact() {
     const [formData, setFormData] = useState({
@@ -27,6 +28,13 @@ export default function Contact() {
             if (response.ok) {
                 setStatus('success');
                 setFormData({ name: '', email: '', subject: '', message: '' });
+
+                gtag.event({
+                    action: 'contact_form_submit',
+                    category: 'Contact',
+                    label: 'Contact Form Submission',
+                });
+
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
                 setStatus('error');
@@ -54,7 +62,7 @@ export default function Contact() {
                         <div className="space-y-6">
                             {[
                                 { icon: Mail, label: "Email", value: "nasiruddin320@gmail.com", href: "mailto:nasiruddin320@gmail.com" },
-                                { icon: Linkedin, label: "LinkedIn", value: "in/nasiruddinmahmud", href: "https://www.linkedin.com/in/nasiruddinmahmud" },
+                                { icon: Linkedin, label: "LinkedIn", value: "in/nasir-u-mahmud/", href: "https://www.linkedin.com/in/nasir-u-mahmud/" },
                                 { icon: MapPin, label: "Location", value: "Ontario, Canada", href: "#" }
                             ].map((item, i) => (
                                 <a

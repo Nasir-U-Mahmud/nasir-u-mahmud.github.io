@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import { event } from '@/lib/gtag';
 
 const CountUp = ({ to, prefix = '', suffix = '' }: { to: number, prefix?: string, suffix?: string }) => {
     const [count, setCount] = useState(0);
@@ -104,10 +105,26 @@ export default function Hero() {
                             transition={{ duration: 0.8, delay: 0.8 }}
                             className="flex flex-wrap gap-6 items-center"
                         >
-                            <a href="#contact" className="px-8 py-4 rounded-full bg-[var(--primary)] text-white font-bold text-lg shadow-lg hover:shadow-blue-500/50 hover:scale-105 transition-all duration-300">
+                            <a
+                                href="#contact"
+                                onClick={() => event({
+                                    action: 'click_contact_hero',
+                                    category: 'Hero',
+                                    label: 'Contact Me Click'
+                                })}
+                                className="px-8 py-4 rounded-full bg-[var(--primary)] text-white font-bold text-lg shadow-lg hover:shadow-blue-500/50 hover:scale-105 transition-all duration-300"
+                            >
                                 Contact Me
                             </a>
-                            <a href="#projects" className="px-8 py-4 rounded-full bg-[#111029] text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                            <a
+                                href="#projects"
+                                onClick={() => event({
+                                    action: 'click_projects_hero',
+                                    category: 'Hero',
+                                    label: 'Learn More Click'
+                                })}
+                                className="px-8 py-4 rounded-full bg-[#111029] text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+                            >
                                 Learn More
                             </a>
                         </motion.div>

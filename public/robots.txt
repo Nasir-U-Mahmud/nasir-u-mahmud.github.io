@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://nasirumahmud.vercel.app
+
+# Sitemaps
+Sitemap: https://nasirumahmud.vercel.app/sitemap.xml

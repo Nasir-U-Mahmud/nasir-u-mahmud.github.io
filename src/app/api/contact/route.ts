@@ -3,18 +3,70 @@ import { NextResponse } from 'next/server';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
+// Rate limiting map
+const rateLimit = new Map<string, { count: number; timestamp: number }>();
+
+function checkRateLimit(ip: string): boolean {
+    const now = Date.now();
+    const windowMs = 15 * 60 * 1000; // 15 minutes
+    const maxRequests = 5;
+
+    const record = rateLimit.get(ip);
+
+    if (!record || now - record.timestamp > windowMs) {
+        rateLimit.set(ip, { count: 1, timestamp: now });
+        return true;
+    }
+
+    if (record.count >= maxRequests) {
+        return false;
+    }
+
+    record.count += 1;
+    return true;
+}
+
+function escapeHTML(str: string) {
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 export async function POST(request: Request) {
     try {
         const body = await request.json();
         const { name, email, subject, message } = body;
 
-        // Validation
-        if (!name || !email || !subject || !message) {
+        // Rate Limiting
+        const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
+        if (!checkRateLimit(ip)) {
             return NextResponse.json(
-                { error: 'All fields are required' },
-                { status: 400 }
+                { error: 'Too many requests, please try again later.' },
+                { status: 429 }
             );
         }
+
+        // Validation
+        if (!name || typeof name !== 'string' || name.length > 100) {
+            return NextResponse.json({ error: 'Invalid or missing name' }, { status: 400 });
+        }
+        if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return NextResponse.json({ error: 'Invalid or missing email' }, { status: 400 });
+        }
+        if (!subject || typeof subject !== 'string' || subject.length > 200) {
+            return NextResponse.json({ error: 'Invalid or missing subject' }, { status: 400 });
+        }
+        if (!message || typeof message !== 'string' || message.length > 5000) {
+            return NextResponse.json({ error: 'Invalid or missing message' }, { status: 400 });
+        }
+
+        // Sanitize for HTML email body
+        const safeName = escapeHTML(name);
+        const safeSubject = escapeHTML(subject);
+        const safeMessage = escapeHTML(message).replace(/\n/g, '<br>');
 
         // Check if Resend is configured
         if (!resend) {
@@ -29,15 +81,15 @@ export async function POST(request: Request) {
             from: 'Portfolio Contact <onboarding@resend.dev>',
             to: ['nasiruddin320@gmail.com'],
             replyTo: email,
-            subject: `Portfolio Contact: ${subject}`,
+            subject: `Portfolio Contact: ${safeSubject}`,
             html: `
         <h2>New Contact Form Submission</h2>
-        <p><strong>From:</strong> ${name}</p>
+        <p><strong>From:</strong> ${safeName}</p>
         <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Subject:</strong> ${safeSubject}</p>
         <hr />
         <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
+        <p>${safeMessage}</p>
       `,
         });
 
