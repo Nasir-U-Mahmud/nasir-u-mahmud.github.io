@@ -13,7 +13,7 @@ export const SEO = {
         siteName: 'Nasir Uddin Mahmud',
         images: [
             {
-                url: '/profile_v2.png',
+                url: '/profile.jpg',
                 alt: 'Nasir Uddin Mahmud, Engineering Intern (EIT), PEO',
             },
         ],

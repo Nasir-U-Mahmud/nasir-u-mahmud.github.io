@@ -104,7 +104,7 @@ export default function Hero() {
                         <div className="crop-marks">
                             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-[var(--paper-3)]">
                                 <Image
-                                    src="/profile_v2.png"
+                                    src="/profile.jpg"
                                     alt={`Portrait of ${person.name}`}
                                     fill
                                     priority

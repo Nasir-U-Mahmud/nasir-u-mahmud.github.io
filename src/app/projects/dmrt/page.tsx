@@ -54,7 +54,7 @@ const dmrtImages = [
     { src: '/dmrt-carousel/SSP01.jpg', alt: 'Steel screw pile driving' },
     { src: '/dmrt-carousel/SSP02.jpg', alt: 'Steel screw pile driving 2' },
     { src: '/dmrt-carousel/TBM01.jpg', alt: 'Safety toolbox meeting' },
-    { src: '/dmrt-carousel/vlcsnap-2021-03-18-16h37m10s483.png', alt: 'Farmgate station concrete pouring operations' }
+    { src: '/dmrt-carousel/farmgate-concrete-pour.jpg', alt: 'Farmgate station concrete pouring operations' }
 ];
 
 export default function DMRTPage() {
