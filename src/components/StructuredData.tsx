@@ -1,4 +1,4 @@
-import Script from 'next/script';
+import { SITE_URL, education, person } from '@/content/profile';
 
 export default function StructuredData() {
     const structuredData = {
@@ -6,70 +6,53 @@ export default function StructuredData() {
         "@graph": [
             {
                 "@type": "Person",
-                "name": "Nasir Uddin Mahmud",
-                "jobTitle": "Project Coordinator and Field Inspector",
-                "url": "https://nasirumahmud.vercel.app",
-                "sameAs": [
-                    "https://www.linkedin.com/in/nasir-u-mahmud/"
-                ],
-                "email": "nasiruddin320@gmail.com",
+                "name": person.name,
+                "jobTitle": "Engineering Intern (EIT), PEO, Field Inspector",
+                "url": SITE_URL,
+                "sameAs": [person.linkedin],
                 "worksFor": {
                     "@type": "Organization",
                     "name": "Engtec Consulting Inc."
                 },
-                "alumniOf": [
-                    {
-                        "@type": "CollegeOrUniversity",
-                        "name": "University of Windsor"
-                    },
-                    {
-                        "@type": "CollegeOrUniversity",
-                        "name": "Ahsanullah University of Science and Technology"
-                    }
-                ],
+                "alumniOf": education.map((e) => ({
+                    "@type": "CollegeOrUniversity",
+                    "name": e.institution,
+                })),
                 "address": {
                     "@type": "PostalAddress",
-                    "addressLocality": "Toronto",
                     "addressRegion": "ON",
-                    "addressCountry": "Canada"
+                    "addressCountry": "CA"
                 },
                 "knowsAbout": [
-                    "Project Coordination",
-                    "Budget Monitoring",
-                    "Quality Control",
-                    "Field Inspection",
-                    "MS Project Management",
-                    "AutoCAD & Rebar CAD",
-                    "Construction Management",
-                    "Infrastructure Projects",
-                    "Mass Rapid Transit Infrastructure",
+                    "Contract Administration",
+                    "Field QA/QC",
+                    "Materials and Compaction Testing",
+                    "Asphalt and Concrete Inspection",
+                    "OPSS",
+                    "FIDIC Contracts",
+                    "Primavera P6",
+                    "MS Project",
+                    "Structural Rebar Detailing",
                     "Pavement Rehabilitation",
-                    "Structural Rebar Detailing"
+                    "Mass Rapid Transit Infrastructure"
                 ]
             },
             {
                 "@type": "WebSite",
-                "name": "Nasir Uddin Mahmud Portfolio",
-                "url": "https://nasirumahmud.vercel.app"
-            },
-            {
-                "@type": "ProfessionalService",
-                "name": "Civil Engineering Project Coordination Services",
-                "provider": {
-                    "@type": "Person",
-                    "name": "Nasir Uddin Mahmud"
-                },
-                "areaServed": "Toronto, Ontario, Canada",
-                "serviceType": ["Project Coordination", "Field Inspection", "Quality Control"]
+                "name": `${person.name}`,
+                "url": SITE_URL
             }
         ]
     };
 
+    // JSON-LD is a data block, not executable script. Escape "<" so content
+    // can never close the script element early.
+    const json = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+
     return (
-        <Script
-            id="structured-data"
+        <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+            dangerouslySetInnerHTML={{ __html: json }}
         />
     );
 }

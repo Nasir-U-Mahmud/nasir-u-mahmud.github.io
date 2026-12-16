@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { ArrowLeft, Calculator, ClipboardCheck, Calendar, Handshake, FlaskConical, ShieldCheck } from 'lucide-react';
+import CaseHero from '@/components/CaseHero';
+import { Calculator, ClipboardCheck, Calendar, Handshake, FlaskConical, ShieldCheck } from 'lucide-react';
 import { Metadata } from 'next';
 import ImageCarousel from '../../../components/ImageCarousel';
 
 export const metadata: Metadata = {
-    title: 'Dhaka Mass Rapid Transit Line 06 | Nasir Uddin Mahmud',
+    title: 'Dhaka Mass Rapid Transit Line 06',
     description: 'Nasir Uddin Mahmud served as Project Coordinator and Site Engineer on the $163M USD Dhaka Mass Rapid Transit (DMRT) Line 06 — a landmark infrastructure project in Bangladesh delivering 95% on-time milestone adherence.',
     keywords: 'Dhaka Mass Rapid Transit, DMRT Line 6, project coordinator civil engineering, mass transit Bangladesh, infrastructure project management, Tekken AML Abenikko JV',
 };
@@ -53,61 +54,27 @@ const dmrtImages = [
     { src: '/dmrt-carousel/SSP01.jpg', alt: 'Steel screw pile driving' },
     { src: '/dmrt-carousel/SSP02.jpg', alt: 'Steel screw pile driving 2' },
     { src: '/dmrt-carousel/TBM01.jpg', alt: 'Safety toolbox meeting' },
-    { src: '/dmrt-carousel/vlcsnap-2021-03-18-16h37m10s483.png', alt: 'Farmgate station concrete pouring operations' }
+    { src: '/dmrt-carousel/farmgate-concrete-pour.jpg', alt: 'Farmgate station concrete pouring operations' }
 ];
 
 export default function DMRTPage() {
     return (
-        <main className="bg-[var(--background)]">
+        <main id="main" className="bg-[var(--background)]">
 
-            {/* Back Navigation */}
-            <div className="sticky top-0 z-50 bg-[var(--background)]/90 backdrop-blur-md border-b border-[var(--border)]">
-                <div className="container-custom mx-auto py-4 flex items-center justify-between">
-                    <Link
-                        href="/#projects"
-                        className="flex items-center gap-2 text-[var(--muted)] hover:text-[var(--primary)] transition-colors text-sm font-medium"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        Back to Projects
-                    </Link>
-                    <span className="text-xs font-mono text-[var(--muted)] bg-[var(--section-bg)] border border-[var(--border)] px-3 py-1 rounded-full">
-                        Infrastructure · $163M USD
-                    </span>
-                </div>
-            </div>
-
-            {/* Hero */}
-            <section className="bg-[#0F172A] py-24 px-4 md:px-8 lg:px-16">
-                <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <div>
-                            <span className="section-label text-[var(--primary)] mb-6 block">
-                                PROJECT CASE STUDY · INFRASTRUCTURE · 2018–2021
-                            </span>
-                            <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                                DHAKA MASS RAPID TRANSIT{' '}
-                                <span className="text-[var(--accent)]">LINE 06, CP-05</span>
-                            </h1>
-                            <p className="text-gray-400 text-lg leading-relaxed">
-                                A landmark $163M USD metro rail infrastructure project — the first Mass Rapid Transit system in Bangladesh, connecting Uttara to Motijheel.
-                            </p>
-                        </div>
-                        <div className="grid grid-cols-2 gap-4">
-                            {[
-                                { value: '$163M', label: 'Project Value (USD)' },
-                                { value: '95%', label: 'On-Time Delivery' },
-                                { value: '86', label: 'Pier Locations' },
-                                { value: '8%', label: 'Material Cost Reduction' },
-                            ].map((stat) => (
-                                <div key={stat.label} className="bg-white/5 border border-white/10 rounded-lg p-6">
-                                    <p className="text-[var(--accent)] font-bold text-4xl">{stat.value}</p>
-                                    <p className="text-gray-400 text-xs uppercase tracking-widest mt-1">{stat.label}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <CaseHero
+                variant="guideway"
+                tag="Infrastructure · $163M USD"
+                eyebrow="Case study · Infrastructure · 2018–2021"
+                title="Dhaka Mass Rapid Transit"
+                accent="Line 06, CP-05."
+                intro="The first metro rail system in Bangladesh, connecting Uttara to Motijheel. I worked on the elevated guideway package as Site Engineer and then Project Coordinator."
+                stats={[
+                    { value: "$163M", label: "Contract value (USD)" },
+                    { value: "95%", label: "On-time milestones" },
+                    { value: "86", label: "Pier locations" },
+                    { value: "8", label: "Milestones scheduled" },
+                ]}
+            />
 
             {/* Project Overview */}
             <section className="py-24 bg-[var(--section-bg)]">
@@ -118,7 +85,7 @@ export default function DMRTPage() {
                             <h2 className="section-title mb-8">A Transformative Infrastructure Undertaking</h2>
                             <div className="space-y-5 text-[var(--muted)] text-lg leading-relaxed">
                                 <p>
-                                    The DMRT Line 06, Contract Package 05, is one of the most transformative infrastructure undertakings in South Asia, aimed at addressing Dhaka's chronic traffic congestion through a modern elevated rapid transit corridor.
+                                    The DMRT Line 06, Contract Package 05, is one of the most transformative infrastructure undertakings in South Asia, aimed at addressing Dhaka&apos;s chronic traffic congestion through a modern elevated rapid transit corridor.
                                 </p>
                                 <p>
                                     As both Site Engineer (2018–2019) and Project Coordinator (2020–2021) under Tekken-AML-Abenikko JV, I was embedded across every phase, from geotechnical investigations and quality control to cost estimation, scheduling, and stakeholder management.
@@ -239,11 +206,11 @@ export default function DMRTPage() {
             </section>
 
             {/* CTA Band */}
-            <section className="bg-[#0F172A] py-20 px-4 md:px-8">
+            <section className="bg-[var(--ink)] text-[var(--on)] py-20 px-4 md:px-8">
                 <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
                     <div>
-                        <h2 className="text-3xl font-bold text-white mb-2">Let's Work Together</h2>
-                        <p className="text-gray-400">Have a complex infrastructure project? Let's talk about how I can contribute.</p>
+                        <h2 className="text-3xl font-bold text-[var(--on)] mb-2">Let&apos;s Work Together</h2>
+                        <p className="text-[var(--muted-dark)]">Have a complex infrastructure project? Let&apos;s talk about how I can contribute.</p>
                     </div>
                     <Link href="/#contact" className="btn btn-primary shrink-0">
                         Get in Touch

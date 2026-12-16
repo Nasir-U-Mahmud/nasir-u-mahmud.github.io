@@ -1,100 +1,75 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Linkedin, Mail, FileText, CheckCircle } from 'lucide-react';
-import { event } from '@/lib/gtag';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { aboutParagraphs, highlights, person } from '@/content/profile';
+import WordReveal from './ui/WordReveal';
+import CountUp from './ui/CountUp';
+import Reveal from './ui/Reveal';
 
 export default function About() {
+    const ref = useRef<HTMLElement>(null);
+    const reduce = useReducedMotion();
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.6'] });
+    const lineScale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0, 1]);
+    const dotTop = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+
     return (
-        <section id="about" className="py-24 bg-[var(--section-bg)]">
-            <div className="container-custom mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-
-                    {/* Left Column - Content */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <span className="section-label">About Me</span>
-                        <h2 className="section-title mb-6">
-                            5+ Years of <br />
-                            <span className="text-[var(--primary)]">Engineering Experience</span>
-                        </h2>
-
-                        <div className="space-y-6 text-[var(--muted)] text-lg leading-relaxed">
-                            <p>
-                                My experience includes managing a <strong className="text-[var(--foreground)]">$163M USD mass transit project</strong> and performing field inspections for commercial and industrial builds.
-                            </p>
-                            <p>
-                                By coordinating multidisciplinary teams and streamlining documentation, I have maintained <strong className="text-[var(--foreground)]">95% schedule adherence</strong> and improved financial tracking accuracy by 20%.
-                            </p>
-                            <p>
-                                I hold certifications in WHMIS, Working at Heights, and am actively pursuing the PMP designation to further elevate my project leadership capabilities.
-                            </p>
-                        </div>
-
-                        <div className="mt-10 pt-8 border-t border-[var(--border)]">
-                            <h3 className="text-xl font-bold mb-6 text-[var(--foreground)]">Connect With Me</h3>
-                            <div className="flex gap-4">
-                                <a
-                                    href="https://www.linkedin.com/in/nasiruddinmahmud"
-                                    target="_blank"
-                                    onClick={() => event({ action: 'click_social_about', category: 'About', label: 'LinkedIn' })}
-                                    className="w-12 h-12 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] transition-all"
-                                >
-                                    <Linkedin className="w-5 h-5" />
-                                </a>
-                                <a
-                                    href="mailto:nasiruddin320@gmail.com"
-                                    onClick={() => event({ action: 'click_email_about', category: 'About', label: 'Email' })}
-                                    className="w-12 h-12 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] transition-all"
-                                >
-                                    <Mail className="w-5 h-5" />
-                                </a>
-                            </div>
-                        </div>
+        <section id="about" ref={ref} className="relative py-28 md:py-40">
+            <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-10">
+                {/* Survey line with a benchmark that travels with the reader */}
+                <div className="hidden lg:block lg:col-span-1 relative" aria-hidden="true">
+                    <div className="absolute left-1/2 top-2 bottom-0 w-px bg-[var(--line)]" />
+                    <motion.div className="absolute left-1/2 top-2 bottom-0 w-px bg-[var(--orange)] origin-top" style={{ scaleY: lineScale }} />
+                    <motion.div className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top: dotTop }}>
+                        <span className="block w-3.5 h-3.5 rounded-full bg-[var(--orange)] ring-8 ring-[var(--orange)]/15" />
                     </motion.div>
+                </div>
 
-                    {/* Right Column - Stats Card */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="relative"
-                    >
-                        <div className="card shadow-xl bg-white relative z-10 overflow-hidden group">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--primary)]/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-110" />
+                <div className="lg:col-span-11">
+                    <p className="eyebrow mb-10">01 · About</p>
+                    <WordReveal
+                        text={person.summary}
+                        className="text-[clamp(1.75rem,3.8vw,3.25rem)] leading-[1.12] tracking-[-0.035em] font-medium max-w-5xl"
+                    />
 
-                            <h3 className="text-2xl font-bold mb-8">Key Achievements</h3>
+                    <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 max-w-6xl">
+                        {aboutParagraphs.map((p, i) => (
+                            <Reveal key={i} delay={i * 0.1}>
+                                <p className="font-mono text-[0.68rem] tracking-[0.16em] text-[var(--orange)] mb-3">0{i + 1}</p>
+                                <p className="text-[var(--lead)] leading-relaxed">{p}</p>
+                            </Reveal>
+                        ))}
+                    </div>
 
-                            <ul className="space-y-6">
-                                {[
-                                    { label: "Project Value Managed", value: "$163M USD" },
-                                    { label: "Schedule Adherence", value: "95%" },
-                                    { label: "Projects Completed", value: "50+" },
-                                    { label: "Financial Tracking Improvement", value: "20%" },
-                                    { label: "Testing Time Reduction", value: "15%" }
-                                ].map((stat, index) => (
-                                    <li key={index} className="flex items-start gap-4">
-                                        <div className="mt-1 w-6 h-6 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                                            <CheckCircle className="w-4 h-4 text-green-600" />
-                                        </div>
-                                        <div>
-                                            <h4 className="font-bold text-lg text-[var(--foreground)]">{stat.value}</h4>
-                                            <p className="text-sm text-[var(--muted)]">{stat.label}</p>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
+                    {/* Highlights on a measuring rule */}
+                    <div className="mt-20 max-w-6xl">
+                        <div className="relative h-4 border-t border-[var(--ink)]" aria-hidden="true">
+                            <div
+                                className="absolute inset-x-0 top-0 h-2"
+                                style={{
+                                    backgroundImage: 'repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 12px)',
+                                }}
+                            />
+                            <div
+                                className="absolute inset-x-0 top-0 h-4"
+                                style={{
+                                    backgroundImage: 'repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 120px)',
+                                }}
+                            />
                         </div>
-
-                        {/* Decorative Background Blob */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[var(--primary)]/5 rounded-full blur-3xl -z-10" />
-                    </motion.div>
-
+                        <dl className="grid grid-cols-2 md:grid-cols-4 gap-y-10 pt-6">
+                            {highlights.map((h, i) => (
+                                <Reveal key={h.label} delay={i * 0.08} className="pr-6">
+                                    <dt className="sr-only">{h.label}</dt>
+                                    <dd>
+                                        <CountUp value={h.value} className="block text-[clamp(2.4rem,5vw,3.75rem)] font-semibold tracking-[-0.05em] leading-none" />
+                                        <span className="mt-3 block text-sm text-[var(--muted)] leading-snug max-w-[15rem]">{h.label}</span>
+                                    </dd>
+                                </Reveal>
+                            ))}
+                        </dl>
+                    </div>
                 </div>
             </div>
         </section>

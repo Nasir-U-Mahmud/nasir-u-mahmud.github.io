@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, Calendar, Settings, Users } from 'lucide-react';
+import CaseHero from '@/components/CaseHero';
+import { ShieldCheck, Calendar, Settings, Users } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Structural Detailing Portfolio | Nasir Uddin Mahmud – Structural Engineer',
+    title: 'Structural Rebar Detailing',
     description: 'Shop drawings and rebar bar lists for Royal Bayview, Viva Leaside, and Stafford Toronto developments, 100+ tons of rebar detailed monthly to CSA A23.1 and ACI 318 standards with zero project delays.',
-    keywords: 'structural detailing engineer Toronto, rebar shop drawings AutoCAD, RebarCAD CSA ACI, Royal Bayview rebar, structural drafting Ontario, rebar fabrication drawings, EIT structural engineer',
+    keywords: 'structural detailer Toronto, rebar shop drawings AutoCAD, RebarCAD CSA ACI, Royal Bayview rebar, structural drafting Ontario, rebar fabrication drawings',
 };
 
 const workflowSteps = [
@@ -78,57 +79,22 @@ const tools = [
 
 export default function StructuralPage() {
     return (
-        <main className="bg-[var(--background)]">
+        <main id="main" className="bg-[var(--background)]">
 
-            {/* Back Navigation */}
-            <div className="sticky top-0 z-50 bg-[var(--background)]/90 backdrop-blur-md border-b border-[var(--border)]">
-                <div className="container-custom mx-auto py-4 flex items-center justify-between">
-                    <Link
-                        href="/#projects"
-                        className="flex items-center gap-2 text-[var(--muted)] hover:text-[var(--primary)] transition-colors text-sm font-medium"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        Back to Projects
-                    </Link>
-                    <span className="text-xs font-mono text-[var(--muted)] bg-[var(--section-bg)] border border-[var(--border)] px-3 py-1 rounded-full">
-                        Design · Toronto, ON
-                    </span>
-                </div>
-            </div>
-
-            {/* Hero */}
-            <section className="bg-[#0F172A] py-24 px-4 md:px-8 lg:px-16">
-                <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <div>
-                            <span className="section-label text-[var(--primary)] mb-6 block">
-                                PROJECT CASE STUDY · DESIGN · 2023
-                            </span>
-                            <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                                STRUCTURAL{' '}
-                                <span className="text-[var(--accent)]">DETAILING</span>{' '}
-                                PORTFOLIO
-                            </h1>
-                            <p className="text-gray-400 text-lg leading-relaxed">
-                                Precision shop drawings and rebar bar lists for landmark Toronto-area residential and mixed-use developments, 100+ tons of rebar detailed monthly to CSA and ACI standards.
-                            </p>
-                        </div>
-                        <div className="grid grid-cols-2 gap-4">
-                            {[
-                                { value: '100+', label: 'Tons of Rebar / Month' },
-                                { value: '0', label: 'Project Delays' },
-                                { value: '3', label: 'Landmark Projects' },
-                                { value: 'CSA/ACI', label: 'Standards Met' },
-                            ].map((stat) => (
-                                <div key={stat.label} className="bg-white/5 border border-white/10 rounded-lg p-6">
-                                    <p className="text-[var(--accent)] font-bold text-4xl">{stat.value}</p>
-                                    <p className="text-gray-400 text-xs uppercase tracking-widest mt-1">{stat.label}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <CaseHero
+                variant="rebar"
+                tag="Design · Toronto, ON"
+                eyebrow="Case study · Structural design · 2023"
+                title="Structural rebar"
+                accent="detailing."
+                intro="Shop drawings and bar lists for Toronto-area residential and mixed-use developments, detailed to CSA and ACI standards with Rebar Enterprises."
+                stats={[
+                    { value: "100+", label: "Tons of rebar / month" },
+                    { value: "3", label: "Major projects" },
+                    { value: "CSA", label: "A23.1 / A23.3" },
+                    { value: "ACI", label: "318" },
+                ]}
+            />
 
             {/* Project Overview */}
             <section className="py-24 bg-[var(--section-bg)]">
@@ -139,7 +105,7 @@ export default function StructuralPage() {
                             <h2 className="section-title mb-8">Precision from Drawing to Fabrication</h2>
                             <div className="space-y-5 text-[var(--muted)] text-lg leading-relaxed">
                                 <p>
-                                    Structural detailing is the critical bridge between a structural engineer's design intent and the rebar placer on the construction floor. Every shop drawing must be accurate, code-compliant, constructible, and delivered on schedule, any shortfall creates costly delays.
+                                    Structural detailing is the critical bridge between a structural engineer&apos;s design intent and the rebar placer on the construction floor. Every shop drawing must be accurate, code-compliant, constructible, and delivered on schedule, any shortfall creates costly delays.
                                 </p>
                                 <p>
                                     At Rebar Enterprises Inc., I produced shop drawings and fabrication bar lists for three major Toronto-area residential and mixed-use developments. Using AutoCAD and Rebar CAD, I detailed 100+ tons of rebar monthly to CSA A23.1/A23.3 and ACI 318 standards.
@@ -155,7 +121,7 @@ export default function StructuralPage() {
                                 <dl className="space-y-4">
                                     {[
                                         { label: 'Employer', value: 'Rebar Enterprises Inc.' },
-                                        { label: 'Role', value: 'Structural Detailing Engineer' },
+                                        { label: 'Role', value: 'Structural Detailer' },
                                         { label: 'Duration', value: 'Feb 2023 – Sept 2023' },
                                         { label: 'Location', value: 'North York, ON' },
                                         { label: 'Projects', value: 'Royal Bayview, Viva Leaside, Stafford' },
@@ -242,15 +208,15 @@ export default function StructuralPage() {
             </section>
 
             {/* Codes & Standards Band */}
-            <section className="bg-[#0F172A] py-16 px-4 md:px-8">
+            <section className="bg-[var(--ink)] text-[var(--on)] py-16 px-4 md:px-8">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center gap-8">
                     <div className="shrink-0">
-                        <h2 className="text-2xl font-bold text-white mb-1">Codes & Standards</h2>
-                        <p className="text-gray-400 text-sm">All detailing produced to the following</p>
+                        <h2 className="text-2xl font-bold text-[var(--on)] mb-1">Codes & Standards</h2>
+                        <p className="text-[var(--muted-dark)] text-sm">All detailing produced to the following</p>
                     </div>
                     <div className="flex flex-wrap gap-3">
                         {codes.map((code) => (
-                            <span key={code} className="border border-white/20 text-gray-300 text-xs px-3 py-1.5 rounded">
+                            <span key={code} className="border border-[var(--line-dark)] text-[var(--on)]/80 text-xs px-3 py-1.5 rounded">
                                 {code}
                             </span>
                         ))}
@@ -297,11 +263,11 @@ export default function StructuralPage() {
             </section>
 
             {/* CTA Band */}
-            <section className="bg-[#0F172A] py-20 px-4 md:px-8">
+            <section className="bg-[var(--ink)] text-[var(--on)] py-20 px-4 md:px-8">
                 <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
                     <div>
-                        <h2 className="text-3xl font-bold text-white mb-2">Need Structural Detailing?</h2>
-                        <p className="text-gray-400">Experienced in AutoCAD and Rebar CAD for CSA and ACI-compliant shop drawings.</p>
+                        <h2 className="text-3xl font-bold text-[var(--on)] mb-2">Need Structural Detailing?</h2>
+                        <p className="text-[var(--muted-dark)]">Experienced in AutoCAD and Rebar CAD for CSA and ACI-compliant shop drawings.</p>
                     </div>
                     <Link href="/#contact" className="btn btn-primary shrink-0">
                         Get in Touch
