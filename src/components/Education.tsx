@@ -1,110 +1,75 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Calendar, GraduationCap, Award } from 'lucide-react';
+import { certifications, education } from '@/content/profile';
+import Reveal from './ui/Reveal';
 
-const education = [
-    {
-        id: 1,
-        degree: "Master of Engineering (M.Eng)",
-        field: "Civil Engineering",
-        institution: "University of Windsor",
-        location: "Windsor, ON, Canada",
-        period: "Sep 2021 – Dec 2022",
-        note: "Golden Key International Honour Society"
-    },
-    {
-        id: 2,
-        degree: "Bachelor of Science",
-        field: "Civil Engineering",
-        institution: "Ahsanullah University of Science and Technology (AUST)",
-        location: "Dhaka, Bangladesh",
-        period: "Apr 2014 – May 2018",
-        note: ""
-    }
-];
-
-const certifications = [
-    "Project Management Competencies (PMC)",
-    "WHMIS",
-    "Working at Heights (2024)",
-    "Radiation Safety & TDG – Portable Gauge User",
-    "Engineering Intern (EIT) – PEO"
-];
+function Tick({ delay }: { delay: number }) {
+    return (
+        <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+            <rect x={1.5} y={1.5} width={21} height={21} rx={4} fill="none" stroke="var(--ink)" strokeWidth={1.5} />
+            <motion.path
+                d="M6 12.5 L10.2 16.5 L18 7.5"
+                fill="none"
+                stroke="var(--orange)"
+                strokeWidth={2.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                transition={{ duration: 0.5, delay, ease: 'easeOut' }}
+            />
+        </svg>
+    );
+}
 
 export default function Education() {
     return (
-        <section id="education" className="py-24 bg-[var(--section-bg)]">
-            <div className="container-custom mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <section id="credentials" className="py-28 md:py-40">
+            <div className="wrap">
+                <p className="eyebrow mb-6">06 · Credentials</p>
+                <h2 className="h-section mb-16 md:mb-20">
+                    Trained, tested, <span className="serif-accent">certified.</span>
+                </h2>
 
-                    {/* Education Timeline */}
-                    <div>
-                        <div className="mb-10">
-                            <span className="section-label">Academic Background</span>
-                            <h2 className="section-title text-2xl">Education</h2>
-                        </div>
-
-                        <div className="space-y-8 border-l-2 border-[var(--border)] pl-8 ml-4">
-                            {education.map((edu, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                    className="relative"
-                                >
-                                    <span className="absolute -left-[41px] top-1 w-5 h-5 bg-white border-4 border-[var(--primary)] rounded-full" />
-
-                                    <div className="flex items-center gap-2 text-sm text-[var(--primary)] font-bold uppercase tracking-wider mb-2">
-                                        <Calendar className="w-4 h-4" /> {edu.period}
-                                    </div>
-
-                                    <h3 className="text-xl font-bold text-[var(--foreground)] mb-1">
-                                        {edu.degree}
-                                    </h3>
-                                    <p className="text-[var(--foreground)] font-medium mb-1">{edu.field}</p>
-                                    <p className="text-[var(--muted)]">{edu.institution}</p>
-
-                                    {edu.note && (
-                                        <p className="mt-2 text-sm text-[var(--primary)] font-medium bg-[var(--primary)]/5 inline-block px-3 py-1 rounded-md">
-                                            {edu.note}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+                    <div className="lg:col-span-6">
+                        <h3 className="font-mono text-[0.7rem] tracking-[0.16em] uppercase text-[var(--muted)] mb-6">Education</h3>
+                        <div className="space-y-5">
+                            {education.map((e, i) => (
+                                <Reveal key={e.degree} delay={i * 0.1} className="card">
+                                    <p className="font-mono text-xs text-[var(--orange)]">{e.period}</p>
+                                    <p className="mt-3 text-2xl font-semibold tracking-[-0.03em] leading-tight">{e.degree}</p>
+                                    <p className="mt-1 text-[var(--lead)]">{e.field}</p>
+                                    <p className="mt-4 text-sm text-[var(--muted)]">{e.institution} · {e.location}</p>
+                                    {e.note && (
+                                        <p className="mt-4 inline-block font-mono text-[0.66rem] tracking-[0.14em] uppercase border border-[var(--line)] rounded-full px-3 py-1.5">
+                                            {e.note}
                                         </p>
                                     )}
-                                </motion.div>
+                                </Reveal>
                             ))}
                         </div>
                     </div>
 
-                    {/* Certifications List */}
-                    <div>
-                        <div className="mb-10">
-                            <span className="section-label">Professional Credentials</span>
-                            <h2 className="section-title text-2xl">Certifications</h2>
-                        </div>
-
-                        <div className="bg-[var(--card-bg)] rounded-2xl p-8 shadow-lg border border-[var(--border)]">
-                            <ul className="space-y-4">
-                                {certifications.map((cert, index) => (
-                                    <motion.li
-                                        key={index}
-                                        initial={{ opacity: 0, x: 20 }}
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ duration: 0.3, delay: index * 0.05 }}
-                                        className="flex items-center gap-4 p-3 rounded-lg hover:bg-[var(--section-bg)] transition-colors"
-                                    >
-                                        <div className="w-10 h-10 rounded-full bg-[var(--primary)]/10 flex items-center justify-center shrink-0">
-                                            <Award className="w-5 h-5 text-[var(--primary)]" />
-                                        </div>
-                                        <span className="font-medium text-[var(--foreground)]">{cert}</span>
-                                    </motion.li>
+                    <div className="lg:col-span-6">
+                        <h3 className="font-mono text-[0.7rem] tracking-[0.16em] uppercase text-[var(--muted)] mb-6">Registration & site training</h3>
+                        <div className="rounded-[1.25rem] border border-[var(--ink)] overflow-hidden">
+                            <div className="flex items-center justify-between px-6 py-3 bg-[var(--ink)] text-[var(--on)] font-mono text-[0.66rem] tracking-[0.16em] uppercase">
+                                <span>Checklist</span>
+                                <span className="text-[var(--muted-dark)]">{certifications.length} items</span>
+                            </div>
+                            <ul>
+                                {certifications.map((c, i) => (
+                                    <li key={c} className="flex items-center gap-4 px-6 py-4 border-t border-[var(--line)] first:border-t-0 bg-[var(--sheet)]">
+                                        <Tick delay={0.15 + i * 0.12} />
+                                        <span className="font-medium">{c}</span>
+                                    </li>
                                 ))}
                             </ul>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>

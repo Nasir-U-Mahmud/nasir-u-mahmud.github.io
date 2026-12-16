@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-    siteUrl: 'https://nasirumahmud.vercel.app',
+    siteUrl: 'https://www.nasirumahmud.com',
     generateRobotsTxt: true,
     changefreq: 'monthly',
     priority: 0.7,

@@ -1,48 +1,37 @@
+import { SITE_URL } from '@/content/profile';
+
 export const SEO = {
     title: {
-        default: "Nasir Uddin Mahmud | Civil Engineering Project Coordinator & Field Inspector",
+        default: "Nasir Uddin Mahmud | Engineering Intern (EIT), PEO · Field QA/QC & Contract Administration",
         template: "%s | Nasir Uddin Mahmud"
     },
-    description: "Project Coordinator and Field Inspector with an M.Eng in Civil Engineering and EIT certification. Specializing in quality control, infrastructure projects, and construction management in Toronto, Ontario.",
+    description: "Engineering Intern (EIT), PEO, with an M.Eng from the University of Windsor. Field QA/QC and materials testing on GTA infrastructure, with FIDIC contract administration experience from Dhaka Metro Line 06.",
     openGraph: {
-        type: 'website',
+        type: 'website' as const,
         locale: 'en_CA',
-        url: 'https://nasirumahmud.vercel.app',
-        siteName: 'Nasir Uddin Mahmud Portfolio',
+        url: SITE_URL,
+        siteName: 'Nasir Uddin Mahmud',
         images: [
             {
-                url: 'https://nasirumahmud.vercel.app/og-image.jpg',
-                width: 1200,
-                height: 630,
-                alt: 'Nasir Uddin Mahmud - Civil Engineering Project Coordinator',
+                url: '/profile_v2.png',
+                alt: 'Nasir Uddin Mahmud, Engineering Intern (EIT), PEO',
             },
         ],
     },
-    twitter: {
-        handle: '@nasiruddinmahmud',
-        site: '@nasiruddinmahmud',
-        cardType: 'summary_large_image',
-    },
     keywords: [
-        "Civil Engineer Toronto",
+        "Engineering Intern EIT PEO",
+        "Contract Administration",
+        "Contract Administrator GTA",
+        "Field Inspector Mississauga",
+        "QA/QC Inspector",
+        "Compaction Testing",
+        "Asphalt Inspection",
+        "OPSS",
         "Project Coordinator",
-        "Field Inspector",
-        "Construction Project Manager",
-        "Infrastructure Engineer",
-        "Quality Control Inspector",
-        "MS Project Specialist",
-        "Civil Engineering EIT",
-        "Construction Inspector Toronto",
-        "Project Management Professional",
-        "Structural Engineering",
-        "Infrastructure Project Coordinator",
-        "Dhaka Mass Rapid Transit",
-        "DMRT Line 6",
+        "FIDIC",
+        "Primavera P6",
+        "Dhaka Mass Rapid Transit Line 6",
         "pavement rehabilitation Ontario",
-        "structural detailing Toronto",
-        "rebar shop drawings",
-        "ICI field inspector GTA",
-        "nuclear density gauge testing",
-        "Hurontario LRT inspection"
+        "structural rebar detailing Toronto",
     ]
 };

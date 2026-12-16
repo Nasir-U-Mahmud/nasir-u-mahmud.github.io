@@ -1,115 +1,60 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { Quote, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState, useEffect } from 'react';
-
-const testimonials = [
-    {
-        id: 1,
-        text: "During the time spent with Nasir I have found him to be an exceptional Engineer, consistently demonstrating interest, enthusiasm, and a positive attitude focused on all aspects of the project. Nasir has excellent technical and management skills and has consistently proven his ability to perform to tight deadlines under the most stressful of environments.",
-        author: "Mohammad Sarfaraz Uddin",
-        role: "Chief Planning Engineer",
-        project: "Dhaka Metro Rail Project | Aug 29, 2017"
-    },
-    {
-        id: 2,
-        text: "Nasir contributed immensely to keeping our project schedules on track. His attention to detail in tracking the $163M budget and his proactive coordination with subcontractors ensured we hit our milestones efficiently.",
-        author: "Hossain Md Shovon",
-        role: "Project Engineer",
-        project: "Dhaka Mass Rapid Transit Line 06"
-    }
-];
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { testimonials } from '@/content/profile';
 
 export default function Testimonials() {
     const [current, setCurrent] = useState(0);
-
-    const nextSlide = () => {
-        setCurrent((prev) => (prev + 1) % testimonials.length);
+    const [dir, setDir] = useState(1);
+    const go = (d: number) => {
+        setDir(d);
+        setCurrent((c) => (c + d + testimonials.length) % testimonials.length);
     };
-
-    const prevSlide = () => {
-        setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-    };
-
-    // Auto-advance
-    useEffect(() => {
-        const timer = setInterval(nextSlide, 8000);
-        return () => clearInterval(timer);
-    }, []);
+    const t = testimonials[current];
 
     return (
-        <section id="testimonials" className="py-24 bg-[var(--background)]">
-            <div className="container-custom mx-auto">
-                <div className="text-center max-w-2xl mx-auto mb-16">
-                    <span className="section-label">Awesome Testimonials</span>
-                    <h2 className="section-title">Hear From My Managers</h2>
-                    <p className="section-desc mx-auto mt-4">
-                        Feedback from supervisors and colleagues on my project coordination and engineering performance.
-                    </p>
+        <section id="testimonials" className="py-28 md:py-40 bg-[var(--paper-2)]" aria-roledescription="carousel" aria-label="References">
+            <div className="wrap">
+                <div className="flex items-end justify-between gap-6 mb-12">
+                    <p className="eyebrow">07 · References</p>
+                    <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs tabular-nums text-[var(--muted)] mr-2">
+                            0{current + 1} / 0{testimonials.length}
+                        </span>
+                        <button type="button" onClick={() => go(-1)} aria-label="Previous reference" className="grid place-items-center w-11 h-11 rounded-full border border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--on)] transition-colors">
+                            <ArrowLeft className="w-4 h-4" />
+                        </button>
+                        <button type="button" onClick={() => go(1)} aria-label="Next reference" className="grid place-items-center w-11 h-11 rounded-full bg-[var(--orange)] text-[var(--on)] hover:bg-[var(--orange-ink)] transition-colors">
+                            <ArrowRight className="w-4 h-4" />
+                        </button>
+                    </div>
                 </div>
 
-                <div className="max-w-4xl mx-auto relative">
-                    <div className="bg-[var(--section-bg)] p-10 md:p-14 rounded-3xl relative min-h-[400px] flex items-center justify-center">
-                        <Quote className="absolute top-10 left-10 w-12 h-12 text-[var(--primary)] opacity-20" />
-
-                        <div className="relative z-10 text-center w-full">
-                            <AnimatePresence mode='wait'>
-                                <motion.div
-                                    key={current}
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: -20 }}
-                                    transition={{ duration: 0.5 }}
-                                >
-                                    <p className="text-xl md:text-2xl italic text-[var(--foreground)] leading-relaxed mb-8">
-                                        "{testimonials[current].text}"
-                                    </p>
-
-                                    <div className="flex flex-col items-center">
-                                        <div className="w-16 h-16 bg-[var(--primary)] rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-lg shadow-blue-500/30">
-                                            {testimonials[current].author.charAt(0)}
-                                        </div>
-                                        <h4 className="text-lg font-bold text-[var(--foreground)]">
-                                            {testimonials[current].author}
-                                        </h4>
-                                        <p className="text-[var(--primary)] font-medium">{testimonials[current].role}</p>
-                                        <p className="text-[var(--muted)] text-sm mt-1">{testimonials[current].project}</p>
-                                    </div>
-                                </motion.div>
-                            </AnimatePresence>
-                        </div>
-
-                        {/* Navigation Buttons */}
-                        <div className="absolute inset-y-0 left-0 flex items-center">
-                            <button
-                                onClick={prevSlide}
-                                className="w-10 h-10 -ml-5 md:-ml-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-all"
-                            >
-                                <ChevronLeft className="w-6 h-6" />
-                            </button>
-                        </div>
-                        <div className="absolute inset-y-0 right-0 flex items-center">
-                            <button
-                                onClick={nextSlide}
-                                className="w-10 h-10 -mr-5 md:-mr-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-all"
-                            >
-                                <ChevronRight className="w-6 h-6" />
-                            </button>
-                        </div>
-
-                        {/* Dots */}
-                        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-2">
-                            {testimonials.map((_, index) => (
-                                <button
-                                    key={index}
-                                    onClick={() => setCurrent(index)}
-                                    className={`w-2.5 h-2.5 rounded-full transition-all ${current === index ? 'bg-[var(--primary)] w-6' : 'bg-gray-300'
-                                        }`}
-                                />
-                            ))}
-                        </div>
-                    </div>
+                <div className="relative min-h-[22rem] md:min-h-[20rem]" aria-live="polite">
+                    <AnimatePresence mode="wait" custom={dir}>
+                        <motion.figure
+                            key={current}
+                            custom={dir}
+                            initial={{ opacity: 0, x: dir * 40 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: dir * -40 }}
+                            transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
+                            className="grid grid-cols-1 lg:grid-cols-12 gap-8"
+                        >
+                            <span className="lg:col-span-1 font-serif italic text-[7rem] leading-[0.7] text-[var(--orange)]" aria-hidden="true">&ldquo;</span>
+                            <blockquote className="lg:col-span-11">
+                                <p className="font-serif text-[clamp(1.6rem,3.2vw,2.75rem)] leading-[1.18] tracking-[-0.01em] max-w-5xl">
+                                    {t.text}
+                                </p>
+                                <figcaption className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
+                                    <span className="font-semibold text-lg">{t.author}</span>
+                                    <span className="font-mono text-[0.68rem] tracking-[0.14em] uppercase text-[var(--muted)]">{t.role} · {t.project}</span>
+                                </figcaption>
+                            </blockquote>
+                        </motion.figure>
+                    </AnimatePresence>
                 </div>
             </div>
         </section>

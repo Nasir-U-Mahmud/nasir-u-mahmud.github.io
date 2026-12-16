@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://nasirumahmud.vercel.app
+Host: https://www.nasirumahmud.com
 
 # Sitemaps
-Sitemap: https://nasirumahmud.vercel.app/sitemap.xml
+Sitemap: https://www.nasirumahmud.com/sitemap.xml

@@ -7,13 +7,15 @@ type GTagEvent = {
     value?: number;
 };
 
+type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
+
 // https://developers.google.com/analytics/devguides/collection/gtagjs/events
 export const event = ({ action, category, label, value }: GTagEvent): void => {
-    if (typeof window !== "undefined" && (window as any).gtag) {
-        (window as any).gtag("event", action, {
-            event_category: category,
-            event_label: label,
-            value: value,
-        });
-    }
+    if (typeof window === "undefined") return;
+    const { gtag } = window as GtagWindow;
+    gtag?.("event", action, {
+        event_category: category,
+        event_label: label,
+        value,
+    });
 };

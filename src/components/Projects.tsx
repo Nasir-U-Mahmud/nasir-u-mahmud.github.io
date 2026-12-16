@@ -1,150 +1,98 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ExternalLink } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { event } from '@/lib/gtag';
+import { featuredProjects } from '@/content/profile';
 
-type Project = {
-    id: number;
-    title: string;
-    category: string;
-    image: string;
-    description: string;
-    achievements: string[];
-    slug: string;
-};
+type Project = (typeof featuredProjects)[number];
 
-const projects: Project[] = [
-    {
-        id: 1,
-        title: "Dhaka Mass Rapid Transit Line 06",
-        category: "Infrastructure",
-        image: "/dmrt.png",
-        description: "Coordinated $163M USD mass transit project with 95% on-time delivery. Managed 15+ subcontractors and 8 major milestones.",
-        achievements: ["$163M Value", "Project Coordinator"],
-        slug: "dmrt"
-    },
-    {
-        id: 2,
-        title: "Pavement Rehabilitation Projects",
-        category: "Civil Works",
-        image: "/pavement.png",
-        description: "Conducted field testing for 50+ ICI projects with optimized workflows reducing testing time by 15%.",
-        achievements: ["50+ Projects", "Field Inspector"],
-        slug: "pavement"
-    },
-    {
-        id: 3,
-        title: "Structural Detailing Portfolio",
-        category: "Design",
-        image: "/structural.png",
-        description: "Created shop drawings and bar lists for Royal Bayview, Viva Leaside, and Stafford projects using AutoCAD and Rebar CAD.",
-        achievements: ["Multiple Sites", "Structural Engineer"],
-        slug: "structural"
-    }
-];
-
-const categories = ["All", "Infrastructure", "Civil Works", "Design"];
-
-export default function Projects() {
-    const [filter, setFilter] = useState("All");
-
-    const filteredProjects = projects.filter(project =>
-        filter === "All" ? true : project.category === filter
-    );
+function Card({ project, i, total, progress }: { project: Project; i: number; total: number; progress: MotionValue<number> }) {
+    const reduce = useReducedMotion();
+    const start = i / total;
+    const scale = useTransform(progress, [start, 1], [1, reduce ? 1 : 1 - (total - 1 - i) * 0.05]);
+    const dim = useTransform(progress, [start, 1], [0, reduce ? 0 : (total - 1 - i) * 0.18]);
 
     return (
-        <section id="projects" className="py-24 bg-[var(--background)]">
-            <div className="container-custom mx-auto">
-                <div className="text-center max-w-2xl mx-auto mb-16">
-                    <span className="section-label">Creative Portfolios</span>
-                    <h2 className="section-title">Featured Projects</h2>
-                    <p className="section-desc mx-auto mt-4">
-                        Highlights from my portfolio of infrastructure, transportation, and structural projects.
+        <div className="py-3 lg:py-0 lg:sticky lg:h-[100svh] flex items-center" style={{ top: `calc(${i} * 1.75rem)` }}>
+            <motion.article
+                style={{ scale }}
+                className="relative w-full origin-top rounded-[2rem] bg-[var(--ink)] text-[var(--on)] overflow-hidden border border-[var(--line-dark)] shadow-[0_40px_80px_-50px_rgba(0,0,0,0.6)]"
+            >
+                <motion.div className="absolute inset-0 bg-black pointer-events-none z-10" style={{ opacity: dim }} aria-hidden="true" />
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                    <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[520px] overflow-hidden group">
+                        <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 60vw"
+                            className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[var(--ink)]/40" />
+                        <span className="absolute top-5 left-5 font-mono text-[0.66rem] tracking-[0.16em] uppercase bg-[var(--paper)] text-[var(--ink)] rounded-full px-3 py-1.5">
+                            {project.index} / 0{total}
+                        </span>
+                    </div>
+                    <div className="lg:col-span-5 p-7 md:p-10 lg:p-12 flex flex-col">
+                        <p className="font-mono text-[0.66rem] tracking-[0.16em] uppercase text-[var(--muted-dark)]">
+                            {project.place} · {project.years}
+                        </p>
+                        <h3 className="mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] font-semibold tracking-[-0.04em] leading-[1.02]">
+                            {project.title}
+                        </h3>
+                        <p className="mt-3 serif-accent text-xl">{project.role}</p>
+                        <p className="mt-5 text-[var(--muted-dark)] leading-relaxed">{project.summary}</p>
+                        <ul className="mt-6 flex flex-wrap gap-2">
+                            {project.tags.map((t) => (
+                                <li key={t} className="text-xs border border-[var(--line-dark)] rounded-full px-3 py-1.5 text-[var(--on)]/85">
+                                    {t}
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="mt-auto pt-8">
+                            <Link
+                                href={`/projects/${project.slug}`}
+                                onClick={() => event({ action: 'view_project', category: 'Projects', label: project.title })}
+                                className="btn btn-primary"
+                            >
+                                View case study <ArrowUpRight className="w-4 h-4" />
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </motion.article>
+        </div>
+    );
+}
+
+export default function Projects() {
+    const ref = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+
+    return (
+        <section id="projects" className="relative pt-28 md:pt-40 pb-10">
+            <div className="wrap">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                    <div className="lg:col-span-8">
+                        <p className="eyebrow mb-6">04 · Selected projects</p>
+                        <h2 className="h-section">
+                            Work I can <span className="serif-accent">stand behind.</span>
+                        </h2>
+                    </div>
+                    <p className="lg:col-span-4 text-[var(--lead)] leading-relaxed">
+                        A metro guideway in Dhaka, paving and site works across the GTA, and rebar detailing for Toronto towers.
                     </p>
                 </div>
 
-                {/* Filter Tabs */}
-                <div className="flex flex-wrap justify-center gap-4 mb-12">
-                    {categories.map((cat) => (
-                        <button
-                            key={cat}
-                            onClick={() => setFilter(cat)}
-                            className={`px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${filter === cat
-                                ? 'bg-[var(--primary)] text-white shadow-lg shadow-blue-500/30'
-                                : 'bg-transparent text-[var(--muted)] hover:text-[var(--primary)] border border-[var(--border)]'
-                                }`}
-                        >
-                            {cat}
-                        </button>
+                <div ref={ref} className="relative mt-6">
+                    {featuredProjects.map((p, i) => (
+                        <Card key={p.slug} project={p} i={i} total={featuredProjects.length} progress={scrollYProgress} />
                     ))}
                 </div>
-
-                {/* Projects Grid */}
-                <motion.div
-                    layout
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                >
-                    <AnimatePresence>
-                        {filteredProjects.map((project) => (
-                            <motion.div
-                                layout
-                                key={project.id}
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.3 }}
-                                className="group card p-0 overflow-hidden border-0 shadow-lg hover:shadow-2xl"
-                            >
-                                <div className="relative h-64 overflow-hidden">
-                                    <div className="absolute inset-0 bg-gray-200 animate-pulse" /> {/* Placeholder if image missing */}
-                                    <Image
-                                        src={project.image}
-                                        alt={project.title}
-                                        fill
-                                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                    />
-                                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                        <Link
-                                            href={`/projects/${project.slug}`}
-                                            onClick={() => event({
-                                                action: 'view_project',
-                                                category: 'Projects',
-                                                label: project.title
-                                            })}
-                                            className="bg-white text-[var(--primary)] px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"
-                                        >
-                                            View Details <ExternalLink className="w-4 h-4" />
-                                        </Link>
-                                    </div>
-                                    <div className="absolute top-4 left-4 bg-[var(--primary)] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                                        {project.category}
-                                    </div>
-                                </div>
-
-                                <div className="p-6 bg-[var(--card-bg)]">
-                                    <h3 className="text-xl font-bold text-[var(--foreground)] mb-3 group-hover:text-[var(--primary)] transition-colors">
-                                        {project.title}
-                                    </h3>
-                                    <p className="text-[var(--muted)] text-sm mb-6 line-clamp-3">
-                                        {project.description}
-                                    </p>
-
-                                    <div className="flex flex-wrap gap-2 pt-4 border-t border-[var(--border)]">
-                                        {project.achievements.map((tag, i) => (
-                                            <span key={i} className="text-xs font-medium text-[var(--muted)] bg-[var(--section-bg)] px-2 py-1 rounded">
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-                </motion.div>
             </div>
         </section>
     );

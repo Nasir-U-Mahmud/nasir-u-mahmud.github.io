@@ -1,171 +1,132 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { event } from '@/lib/gtag';
+import { person } from '@/content/profile';
+import PavingStrip from './PavingStrip';
 
-const CountUp = ({ to, prefix = '', suffix = '' }: { to: number, prefix?: string, suffix?: string }) => {
-    const [count, setCount] = useState(0);
+const ease = [0.2, 0.7, 0.2, 1] as const;
 
-    useEffect(() => {
-        const controls = {
-            count: 0
-        };
-        const duration = 2; // seconds
-        const frames = 60 * duration;
-        const increment = to / frames;
-
-        let currentCount = 0;
-        const counter = setInterval(() => {
-            currentCount += increment;
-            if (currentCount >= to) {
-                setCount(to);
-                clearInterval(counter);
-            } else {
-                setCount(Math.floor(currentCount));
-            }
-        }, 1000 / 60);
-
-        return () => clearInterval(counter);
-    }, [to]);
-
+function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
     return (
-        <span className="font-mono">{prefix}{count}{suffix}</span>
+        <span className="block overflow-hidden pb-[0.08em]">
+            <motion.span
+                className="block"
+                initial={{ y: '110%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, delay, ease }}
+            >
+                {children}
+            </motion.span>
+        </span>
     );
-};
+}
 
 export default function Hero() {
+    const reduce = useReducedMotion();
     const { scrollY } = useScroll();
-    const y1 = useTransform(scrollY, [0, 500], [0, 100]);
-    const y2 = useTransform(scrollY, [0, 500], [0, -100]);
+    const imgY = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -60]);
 
     return (
-        <section className="relative min-h-screen flex items-center justify-center px-4 md:px-8 lg:px-16 pt-20 overflow-hidden isolate">
-            {/* Structural Diagram Overlays */}
-            <div className="absolute inset-0 pointer-events-none z-0">
-                <div className="absolute top-[20%] left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--accent-blue)]/20 to-transparent" />
-                <div className="absolute top-[80%] left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--accent-blue)]/20 to-transparent" />
-                <div className="absolute left-[20%] top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[var(--accent-blue)]/20 to-transparent" />
-                <div className="absolute right-[20%] top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[var(--accent-blue)]/20 to-transparent" />
+        <section id="top" className="relative min-h-[100svh] flex flex-col pt-[var(--nav-h)] overflow-hidden grid-paper">
+            {/* soft fade over the grid */}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,transparent_0%,var(--paper)_75%)]" />
 
-                {/* Diagonal Beam */}
-                <div className="absolute top-0 right-[-10%] w-[150%] h-[1px] bg-[var(--accent-blue)]/10 transform rotate-[35deg] origin-top-right" />
-            </div>
-
-            <div className="relative z-10 w-full max-w-7xl mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-                    {/* Left - Content */}
-                    <motion.div
-                        className="lg:col-span-7 order-2 lg:order-1"
-                        style={{ y: y1 }}
+            <div className="wrap relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center py-8 md:py-6">
+                <div className="lg:col-span-7">
+                    <motion.p
+                        className="eyebrow mb-7"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.1 }}
                     >
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                        >
-                            <span className="font-technical text-[var(--accent-blue)] text-sm tracking-[0.2em] uppercase mb-4 block flex items-center gap-3">
-                                <span className="w-2 h-2 bg-[var(--primary)] rounded-full animate-pulse" />
-                                Civil Engineer & Project Coordinator
-                            </span>
-                        </motion.div>
+                        {person.headline} · {person.location}
+                    </motion.p>
 
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.4 }}
-                            className="text-6xl md:text-8xl font-black mb-8 leading-[0.9] text-white"
-                        >
-                            PRECISION <br />
-                            <motion.span
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.8, delay: 1, ease: "easeOut" }}
-                                className="text-[var(--primary)] inline-block"
-                            >
-                                IN ACTION
-                            </motion.span>
-                        </motion.h1>
+                    <h1 className="display">
+                        <Line delay={0.15}>Built to spec.</Line>
+                        <Line delay={0.3}>
+                            Checked on <span className="serif-accent text-[1.08em]">site.</span>
+                        </Line>
+                    </h1>
 
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 1, delay: 0.6 }}
-                            className="border-l-2 border-[var(--primary)] pl-6 mb-10"
-                        >
-                            <p className="text-lg md:text-xl text-[var(--text-muted)] leading-relaxed max-w-2xl font-light">
-                                Managing complex infrastructure with engineering rigour. From <span className="text-white font-medium">multi-million dollar transit systems</span> to structural field oversight.
-                            </p>
-                        </motion.div>
+                    <motion.p
+                        className="mt-7 max-w-xl text-lg md:text-xl text-[var(--lead)] leading-relaxed"
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.6, ease }}
+                    >
+                        I inspect, measure and document infrastructure work across the GTA, and I bring contract administration experience from a <strong className="font-semibold text-[var(--ink)]">$163M metro project</strong> to every site.
+                    </motion.p>
 
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.8 }}
-                            className="flex flex-wrap gap-6 items-center"
+                    <motion.div
+                        className="mt-9 flex flex-wrap items-center gap-3"
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.75, ease }}
+                    >
+                        <a
+                            href="#contact"
+                            onClick={() => event({ action: 'click_contact_hero', category: 'Hero', label: 'Contact Me Click' })}
+                            className="btn btn-primary"
                         >
-                            <a
-                                href="#contact"
-                                onClick={() => event({
-                                    action: 'click_contact_hero',
-                                    category: 'Hero',
-                                    label: 'Contact Me Click'
-                                })}
-                                className="px-8 py-4 rounded-full bg-[var(--primary)] text-white font-bold text-lg shadow-lg hover:shadow-blue-500/50 hover:scale-105 transition-all duration-300"
-                            >
-                                Contact Me
-                            </a>
-                            <a
-                                href="#projects"
-                                onClick={() => event({
-                                    action: 'click_projects_hero',
-                                    category: 'Hero',
-                                    label: 'Learn More Click'
-                                })}
-                                className="px-8 py-4 rounded-full bg-[#111029] text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
-                            >
-                                Learn More
-                            </a>
-                        </motion.div>
+                            Start a conversation <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                        <a
+                            href="#projects"
+                            onClick={() => event({ action: 'click_projects_hero', category: 'Hero', label: 'See Work Click' })}
+                            className="btn btn-ghost"
+                        >
+                            See the work
+                        </a>
                     </motion.div>
 
-                    {/* Right - Profile Image */}
-                    <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
-                        <motion.div
-                            className="relative w-full max-w-md"
-                            style={{ y: y2 }}
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 1, ease: "easeOut" }}
-                        >
-                            {/* Blueprint Decorations */}
-                            <div className="absolute -top-6 -right-6 w-32 h-32 border-t-2 border-r-2 border-[var(--accent-blue)] opacity-50" />
-                            <div className="absolute -bottom-6 -left-6 w-32 h-32 border-b-2 border-l-2 border-[var(--primary)] opacity-50" />
-
-                            {/* Image Container */}
-                            <div className="relative aspect-[4/5] bg-[var(--card-bg)] p-2 border border-[var(--border-dim)] backdrop-blur-sm">
-                                <div className="absolute inset-0 bg-[url('/blueprint-grid.svg')] opacity-20 z-0 pointer-events-none" />
-                                <div className="relative w-full h-full overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
-                                    <Image
-                                        src="/profile_v2.png"
-                                        alt="Nasir Uddin Mahmud"
-                                        fill
-                                        className="object-cover"
-                                        priority
-                                    />
-                                    <div className="absolute inset-0 bg-[var(--accent-blue)] mix-blend-overlay opacity-20 pointer-events-none" />
-                                </div>
-
-                                {/* Technical overlay markers */}
-                                <div className="absolute top-4 left-4 text-[10px] font-mono text-[var(--primary)]">FIG. 001</div>
-                                <div className="absolute bottom-4 right-4 text-[10px] font-mono text-[var(--accent-blue)]">SCALE: 1:1</div>
-                            </div>
-                        </motion.div>
-                    </div>
+                    <motion.p
+                        className="mt-7 font-mono text-[0.68rem] tracking-[0.16em] uppercase text-[var(--muted)]"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 1 }}
+                    >
+                        M.Eng, Civil Engineering · University of Windsor
+                    </motion.p>
                 </div>
+
+                <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                    <motion.figure
+                        className="relative w-[min(100%,330px)] xl:w-[min(100%,360px)]"
+                        style={{ y: imgY }}
+                        initial={{ opacity: 0, clipPath: 'inset(100% 0 0 0)' }}
+                        animate={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
+                        transition={{ duration: 1.2, delay: 0.25, ease }}
+                    >
+                        <div className="crop-marks">
+                            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-[var(--paper-3)]">
+                                <Image
+                                    src="/profile_v2.png"
+                                    alt={`Portrait of ${person.name}`}
+                                    fill
+                                    priority
+                                    sizes="(max-width: 1024px) 80vw, 380px"
+                                    className="object-cover grayscale contrast-[1.05] transition-[filter] duration-700 hover:grayscale-0"
+                                />
+                            </div>
+                        </div>
+                        <figcaption className="mt-5 flex items-center justify-between font-mono text-[0.64rem] tracking-[0.16em] uppercase text-[var(--muted)]">
+                            <span>Fig. 01 — Nasir Uddin Mahmud</span>
+                            <span className="flex items-center gap-2">
+                                <span className="relative inline-block w-10 h-px bg-[var(--muted)] before:absolute before:-top-1 before:left-0 before:h-2 before:w-px before:bg-[var(--muted)] after:absolute after:-top-1 after:right-0 after:h-2 after:w-px after:bg-[var(--muted)]" />
+                                Scale 1:1
+                            </span>
+                        </figcaption>
+                    </motion.figure>
+                </div>
+            </div>
+
+            <div className="relative">
+                <PavingStrip />
             </div>
         </section>
     );
 }
-
