@@ -155,7 +155,7 @@ export const testimonials = [
         text: 'During the time spent with Nasir I have found him to be an exceptional Engineer, consistently demonstrating interest, enthusiasm, and a positive attitude focused on all aspects of the project. Nasir has excellent technical and management skills and has consistently proven his ability to perform to tight deadlines under the most stressful of environments.',
         author: 'Mohammad Sarfaraz Uddin',
         role: 'Chief Planning Engineer',
-        project: 'Dhaka Metro Rail Project | Aug 29, 2017',
+        project: 'Dhaka Metro Rail Project',
     },
     {
         text: 'Nasir contributed immensely to keeping our project schedules on track. His attention to detail in tracking the $163M budget and his proactive coordination with subcontractors ensured we hit our milestones efficiently.',
